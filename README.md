@@ -23,9 +23,9 @@
 |---|---|---|---|
 | Deterministic flow signatures | Random Forest by default; optional XGBoost | Flask dashboard with charts and KPIs | SQLite alert log |
 
-Hybrid-NIDS inspects network flows with **both a rule engine and an ML classifier**, then combines their verdicts into an alert decision. The dashboard lets you simulate traffic or upload a flow CSV and inspect the resulting alerts.
+Dual-Guard inspects network flows with **both a rule engine and an ML classifier**, then combines their verdicts into an alert decision. The dashboard lets you simulate traffic or upload a flow CSV for analysis.
 
-> **Dataset note:** With no CIC-IDS2017 CSVs in `data/`, training uses generated synthetic flows. Their patterns are intentionally simple, so near-perfect metrics on synthetic data are not evidence of real-world detection performance. Evaluate with CIC-IDS2017 and validate the signatures against your own authorized test data.
+> **Dataset note:** With no CIC-IDS2017 CSVs in `data/`, training uses generated synthetic flows. Their patterns are intentionally simple, so near-perfect metrics on synthetic data are not evidence of real-world detection quality.
 
 ---
 
@@ -71,7 +71,7 @@ The included signatures cover SYN-flood-like activity, TCP SYN scans, and SSH/FT
 <details>
 <summary><strong>📊 Explore results</strong></summary>
 
-- Inspect flow and alert totals, alert rate, and active sources.
+- Inspect flow and alert totals, alert rate, and top alert sources.
 - Compare consensus, signature-only, and ML-only detections.
 - Review attack-category and alert-timeline charts.
 - Browse recent alerts and model evaluation metrics.
@@ -95,8 +95,8 @@ The included signatures cover SYN-flood-like activity, TCP SYN scans, and SSH/FT
 ### 1. Get the code and install dependencies
 
 ```bash
-git clone https://github.com/Sumit-Chand/Hybrid-NIDS.git
-cd Hybrid-NIDS
+git clone https://github.com/Sumit-Chand/Dual-Guard.git
+cd Dual-Guard
 python -m venv .venv
 ```
 
@@ -120,7 +120,7 @@ python train.py
 
 By default, the script reads `./data/*.csv` when present; otherwise, it generates synthetic flows. It saves the trained model and evaluation metrics under `models/`.
 
-To train with XGBoost (optional dependency):
+To train with XGBoost (XGBoost is already included in `requirements.txt`):
 
 ```bash
 python train.py --model xgb
@@ -212,7 +212,7 @@ curl -X POST http://127.0.0.1:5000/api/simulate \
 ## 🗂️ Project map
 
 ```text
-Hybrid-NIDS/
+Dual-Guard/
 ├── app.py                  # Flask dashboard and API
 ├── nids.py                 # Features, signatures, detector, SQLite alert store
 ├── train.py                # Training and evaluation pipeline
@@ -247,7 +247,7 @@ Scapy / CICFlowMeter → flow features → POST /api/analyze → alert dashboard
 
 `Python` · `Flask` · `pandas` · `NumPy` · `scikit-learn` · `Joblib` · `SQLite` · `Chart.js`
 
-XGBoost is optional and is only needed when training with `--model xgb`.
+XGBoost is an optional training choice with `--model xgb`. It is listed in `requirements.txt`, so it is included by the standard installation command.
 
 ---
 
